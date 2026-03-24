@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ludo Game</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(5, 60px);
+            grid-gap: 5px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .cell {
+            width: 60px;
+            height: 60px;
+            border: 1px solid black;
+            line-height: 60px;
+            font-size: 20px;
+        }
+
+        .player1 {
+            background: red;
+            color: white;
+        }
+
+        .player2 {
+            background: blue;
+            color: white;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎲 Simple Ludo Game</h1>
+
+<p id="turn">Player 1 Turn</p>
+
+<div class="board" id="board"></div>
+
+<button onclick="rollDice()">Roll Dice</button>
+
+<p id="dice"></p>
+
+<script>
+    const board = document.getElementById("board");
+    const turnText = document.getElementById("turn");
+    const diceText = document.getElementById("dice");
+
+    let currentPlayer = 1;
+    let positions = {
+        1: 0,
+        2: 0
+    };
+
+    // create board (25 cells)
+    for (let i = 0; i < 25; i++) {
+        let cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.id = "cell-" + i;
+        board.appendChild(cell);
+    }
+
+    function updateBoard() {
+        document.querySelectorAll(".cell").forEach(cell => {
+            cell.innerHTML = "";
+            cell.classList.remove("player1", "player2");
+        });
+
+        let p1 = document.getElementById("cell-" + positions[1]);
+        let p2 = document.getElementById("cell-" + positions[2]);
+
+        p1.innerHTML = "1";
+        p1.classList.add("player1");
+
+        p2.innerHTML = "2";
+        p2.classList.add("player2");
+    }
+
+    function rollDice() {
+        let dice = Math.floor(Math.random() * 6) + 1;
+        diceText.innerText = "Dice: " + dice;
+
+        positions[currentPlayer] += dice;
+
+        if (positions[currentPlayer] >= 24) {
+            alert("Player " + currentPlayer + " Wins!");
+            location.reload();
+            return;
+        }
+
+        updateBoard();
+
+        currentPlayer = currentPlayer === 1 ? 2 : 1;
+        turnText.innerText = "Player " + currentPlayer + " Turn";
+    }
+
+    updateBoard();
+</script>
+
+</body>
+</html>
